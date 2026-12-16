@@ -1,8 +1,28 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
     <style name="Base.Theme.P_spinner" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+        <item name="colorPrimary">@color/sylveon_primary</item>
+        <item name="colorOnPrimary">@color/sylveon_on_primary</item>
+        <item name="colorPrimaryContainer">@color/sylveon_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/sylveon_on_primary_container</item>
+
+        <item name="colorSecondary">@color/sylveon_secondary</item>
+        <item name="colorOnSecondary">@color/sylveon_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/sylveon_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/sylveon_on_secondary_container</item>
+
+        <item name="colorTertiary">@color/sylveon_tertiary</item>
+        <item name="colorOnTertiary">@color/sylveon_on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/sylveon_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/sylveon_on_tertiary_container</item>
+
+        <item name="android:colorBackground">@color/sylveon_background</item>
+        <item name="colorSurface">@color/sylveon_surface</item>
+        <item name="colorSurfaceContainer">@color/sylveon_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/sylveon_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/sylveon_surface_container_highest</item>
+        <item name="colorOnSurface">@color/sylveon_on_surface</item>
+        <item name="colorOnSurfaceVariant">@color/sylveon_on_surface_variant</item>
+        <item name="colorOutline">@color/sylveon_outline</item>
     </style>
 
     <style name="Theme.P_spinner" parent="Base.Theme.P_spinner" />

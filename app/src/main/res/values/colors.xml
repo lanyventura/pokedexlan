@@ -1,5 +1,52 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
+    <!-- Paleta temática Sylveon (Modo Claro: Blanco Perlado + Rosa Pastel + Azul Lazo) -->
+    <color name="sylveon_primary">#D85A88</color>             <!-- Rosa lazo intenso -->
+    <color name="sylveon_on_primary">#FFFFFF</color>          <!-- Blanco puro -->
+    <color name="sylveon_primary_container">#FFD9E4</color>   <!-- Rosa pastel suave -->
+    <color name="sylveon_on_primary_container">#3E001B</color>
+
+    <color name="sylveon_secondary">#745661</color>           <!-- Rosa malva apagado -->
+    <color name="sylveon_on_secondary">#FFFFFF</color>
+    <color name="sylveon_secondary_container">#FFD9E4</color>
+    <color name="sylveon_on_secondary_container">#2B151E</color>
+
+    <color name="sylveon_tertiary">#5B8EC9</color>            <!-- Azul cielo (ojos/cintas Sylveon) -->
+    <color name="sylveon_on_tertiary">#FFFFFF</color>
+    <color name="sylveon_tertiary_container">#D6E4FF</color>
+    <color name="sylveon_on_tertiary_container">#001B3D</color>
+
+    <color name="sylveon_background">#FFF8F9</color>          <!-- Blanco rosado muy sutil -->
+    <color name="sylveon_surface">#FFF8F9</color>
+    <color name="sylveon_surface_container">#FCEEF2</color>   <!-- Contenedores rosita claro -->
+    <color name="sylveon_surface_container_high">#F7E4EA</color>
+    <color name="sylveon_surface_container_highest">#F2DCE3</color>
+    <color name="sylveon_on_surface">#22191C</color>
+    <color name="sylveon_on_surface_variant">#514347</color>
+    <color name="sylveon_outline">#847378</color>
+
+    <!-- Paleta temática Sylveon (Modo Oscuro) -->
+    <color name="sylveon_dark_primary">#FFB0CA</color>
+    <color name="sylveon_dark_on_primary">#5E1133</color>
+    <color name="sylveon_dark_primary_container">#7B294A</color>
+    <color name="sylveon_dark_on_primary_container">#FFD9E4</color>
+
+    <color name="sylveon_dark_secondary">#E3BDC8</color>
+    <color name="sylveon_dark_on_secondary">#422933</color>
+    <color name="sylveon_dark_secondary_container">#5B3F49</color>
+    <color name="sylveon_dark_on_secondary_container">#FFD9E4</color>
+
+    <color name="sylveon_dark_tertiary">#A8C8FF</color>
+    <color name="sylveon_dark_on_tertiary">#003062</color>
+    <color name="sylveon_dark_tertiary_container">#284777</color>
+    <color name="sylveon_dark_on_tertiary_container">#D6E4FF</color>
+
+    <color name="sylveon_dark_background">#191114</color>
+    <color name="sylveon_dark_surface">#191114</color>
+    <color name="sylveon_dark_surface_container">#261D20</color>
+    <color name="sylveon_dark_surface_container_high">#31272B</color>
+    <color name="sylveon_dark_surface_container_highest">#3D3236</color>
+    <color name="sylveon_dark_on_surface">#EFDFE3</color>
+    <color name="sylveon_dark_on_surface_variant">#D6C2C7</color>
+    <color name="sylveon_dark_outline">#9E8C91</color>
 </resources>

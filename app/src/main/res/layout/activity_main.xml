@@ -1,27 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!--
-  activity_main.xml — Pantalla principal: Pokédex con un Spinner llenado desde
-  WikiDex. Raíz: LinearLayout vertical con la barra superior, un contenido
-  desplazable (NestedScrollView) y el pie con los créditos. Cada sección marcada
-  corresponde a un método configurarX() de MainActivity.java.
--->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="?android:attr/colorBackground"
     android:orientation="vertical"
     tools:context=".MainActivity">
 
-    <!-- =========================================================
-         1. BARRA SUPERIOR
-         ========================================================= -->
-    <!-- MaterialToolbar: título, subtítulo con el total y acción «Recargar» -->
+    <!-- 1. BARRA SUPERIOR -->
     <com.google.android.material.appbar.MaterialToolbar
         android:id="@+id/barraSuperior"
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
+        android:background="?attr/colorSurfaceContainer"
         app:menu="@menu/menu_principal"
         app:subtitle="@string/subtitulo_cargando"
         app:title="@string/titulo_pokedex" />
@@ -37,10 +30,7 @@
             android:orientation="vertical"
             android:padding="@dimen/margen_pantalla">
 
-            <!-- =========================================================
-                 2. BUSCADOR
-                 ========================================================= -->
-            <!-- Campo Outlined (estilo por defecto: textInputStyle) + botón Filled -->
+            <!-- 2. BUSCADOR -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -66,8 +56,6 @@
                         android:maxLines="1" />
                 </com.google.android.material.textfield.TextInputLayout>
 
-                <!-- Sin style: el tema aplica Widget.Material3.Button (Filled).
-                     insetTop/insetBottom = 0: mide 56 dp, como la caja del campo -->
                 <Button
                     android:id="@+id/botonBuscar"
                     android:layout_width="wrap_content"
@@ -81,14 +69,15 @@
                     app:icon="@drawable/ic_search" />
             </LinearLayout>
 
-            <!-- =========================================================
-                 3. SPINNER DE LA POKÉDEX
-                 ========================================================= -->
-            <!-- MaterialCardView sin style: el tema aplica la variante Outlined -->
+            <!-- 3. FILTROS Y SPINNER DE LA POKÉDEX -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/margen_pantalla">
+                android:layout_marginTop="@dimen/margen_pantalla"
+                app:cardBackgroundColor="?attr/colorSurfaceContainer"
+                app:cardCornerRadius="20dp"
+                app:strokeColor="?attr/colorPrimaryContainer"
+                app:strokeWidth="1.5dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -100,29 +89,66 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/titulo_spinner"
-                        android:textAppearance="?attr/textAppearanceTitleMedium" />
+                        android:textAppearance="?attr/textAppearanceTitleMedium"
+                        android:textColor="?attr/colorPrimary" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
+                        android:layout_marginTop="2dp"
                         android:text="@string/descripcion_spinner"
-                        android:textAppearance="?attr/textAppearanceBodyMedium"
+                        android:textAppearance="?attr/textAppearanceBodySmall"
                         android:textColor="?attr/colorOnSurfaceVariant" />
 
-                    <!--
-                      Spinner: se infla como AppCompatSpinner. Sus elementos los
-                      crea PokemonSpinnerAdapter; background y popupBackground le
-                      dan el aspecto M3. overlapAnchor="false": la lista se abre
-                      DEBAJO del Spinner (Widget.AppCompat.Spinner la superpone) y
-                      dropDownWidth la iguala al Spinner. La separación vertical
-                      de la lista se asigna en Java (ver MainActivity).
-                    -->
+                    <!-- Filtro A: Generación -->
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:text="@string/label_generacion"
+                        android:textAppearance="?attr/textAppearanceLabelMedium"
+                        android:textColor="?attr/colorOnSurfaceVariant" />
+
+                    <Spinner
+                        android:id="@+id/spinnerGeneracion"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:layout_marginTop="4dp"
+                        android:background="@drawable/bg_spinner_outlined"
+                        android:dropDownWidth="match_parent"
+                        android:popupBackground="?attr/popupMenuBackground"
+                        android:spinnerMode="dropdown"
+                        app:overlapAnchor="false" />
+
+                    <!-- Filtro B: Chips de Tipo Elemental -->
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:text="@string/label_tipo"
+                        android:textAppearance="?attr/textAppearanceLabelMedium"
+                        android:textColor="?attr/colorOnSurfaceVariant" />
+
+                    <HorizontalScrollView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:scrollbars="none">
+
+                        <com.google.android.material.chip.ChipGroup
+                            android:id="@+id/cgTiposFiltro"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            app:singleLine="true"
+                            app:singleSelection="true" />
+                    </HorizontalScrollView>
+
+                    <!-- Spinner Principal (llenado dinámicamente según filtros) -->
                     <Spinner
                         android:id="@+id/spinnerPokemon"
                         android:layout_width="match_parent"
                         android:layout_height="@dimen/alto_spinner"
-                        android:layout_marginTop="12dp"
+                        android:layout_marginTop="14dp"
                         android:background="@drawable/bg_spinner_outlined"
                         android:dropDownWidth="match_parent"
                         android:enabled="false"
@@ -130,7 +156,7 @@
                         android:spinnerMode="dropdown"
                         app:overlapAnchor="false" />
 
-                    <!-- Botón tonal (énfasis medio): reabre la ficha elegida -->
+                    <!-- Botón tonal -->
                     <Button
                         android:id="@+id/botonVerFicha"
                         style="@style/Widget.Material3.Button.TonalButton"
@@ -144,10 +170,7 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- =========================================================
-                 4. ESTADO DE LA CARGA
-                 ========================================================= -->
-            <!-- Indicador indeterminado, mensaje y botón Outlined para reintentar -->
+            <!-- 4. ESTADO DE LA CARGA Y CACHÉ -->
             <com.google.android.material.progressindicator.LinearProgressIndicator
                 android:id="@+id/indicadorCarga"
                 android:layout_width="match_parent"
@@ -176,10 +199,7 @@
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 
-    <!-- =========================================================
-         5. PIE: CRÉDITOS DE WIKIDEX
-         ========================================================= -->
-    <!-- Atribución que pide la licencia CC BY-SA 3.0 de los textos de WikiDex -->
+    <!-- 5. PIE: CRÉDITOS -->
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

@@ -1,7 +1,27 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
     <style name="Base.Theme.P_spinner" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your dark theme here. -->
-        <!-- <item name="colorPrimary">@color/my_dark_primary</item> -->
+        <item name="colorPrimary">@color/sylveon_dark_primary</item>
+        <item name="colorOnPrimary">@color/sylveon_dark_on_primary</item>
+        <item name="colorPrimaryContainer">@color/sylveon_dark_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/sylveon_dark_on_primary_container</item>
+
+        <item name="colorSecondary">@color/sylveon_dark_secondary</item>
+        <item name="colorOnSecondary">@color/sylveon_dark_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/sylveon_dark_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/sylveon_dark_on_secondary_container</item>
+
+        <item name="colorTertiary">@color/sylveon_dark_tertiary</item>
+        <item name="colorOnTertiary">@color/sylveon_dark_on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/sylveon_dark_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/sylveon_dark_on_tertiary_container</item>
+
+        <item name="android:colorBackground">@color/sylveon_dark_background</item>
+        <item name="colorSurface">@color/sylveon_dark_surface</item>
+        <item name="colorSurfaceContainer">@color/sylveon_dark_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/sylveon_dark_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/sylveon_dark_surface_container_highest</item>
+        <item name="colorOnSurface">@color/sylveon_dark_on_surface</item>
+        <item name="colorOnSurfaceVariant">@color/sylveon_dark_on_surface_variant</item>
+        <item name="colorOutline">@color/sylveon_dark_outline</item>
     </style>
 </resources>
